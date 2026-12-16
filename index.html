@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f0e4">
+    <title>Окна, двери и остекление из ПВХ и алюминия | Расчёт стоимости</title>
+    <meta name="description" content="Изготовление окон, дверей и остекления из ПВХ и алюминия по замерам. Профессиональный монтаж, расчёт по размерам или эскизу и вызов замерщика.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <!--seo:canonical-->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Окна, двери и остекление из ПВХ и алюминия">
+    <meta property="og:description" content="Изготовление по замерам и профессиональный монтаж. Расчёт по размерам или эскизу.">
+    <!--seo:ogurl-->
+    <!--seo:jsonld-->
+    <link rel="preload" as="image" href="./assets/images/hero-window-city.jpg" fetchpriority="high">
+    <link rel="preload" as="font" href="./assets/fonts/scada-cyrillic-700.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles.css?v=12">
+    <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="#main" aria-label="На главную">
+          <span>Окна и остекление</span>
+        </a>
+
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>
+          Меню
+        </button>
+
+        <nav class="site-nav" id="site-navigation" aria-label="Основная навигация" data-navigation>
+          <a href="#services">Услуги</a>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#area">Зона выезда</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+          <a class="nav-phone" href="tel:+79857296721" data-nav-phone hidden>8 (985) 729-67-21</a>
+          <a class="nav-cta" href="#estimate">Рассчитать стоимость</a>
+        </nav>
+
+        <a class="header-phone" href="tel:+79857296721" data-header-phone hidden>8 (985) 729-67-21</a>
+        <a class="button button-primary header-cta" href="#estimate">Рассчитать стоимость</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="hero-title">Окна, двери и остекление любой сложности из ПВХ и алюминия</h1>
+            <p class="hero-lead">Изготовление точно по вашим замерам и профессиональный монтаж. Опыт работы — 8 лет.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#estimate">Рассчитать стоимость</a>
+              <a class="button button-light" href="#estimate" data-measure-link>Заказать замер</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section section" id="services" aria-labelledby="services-title" data-reveal>
+        <div class="container">
+          <div class="section-heading section-heading-wide">
+            <div>
+              <h2 id="services-title">Выполняем остекление под ваши задачи</h2>
+            </div>
+            <p>Выберите направление или начните с размеров — тип конструкции можно уточнить вместе с расчётом.</p>
+          </div>
+
+          <div class="service-mosaic">
+            <article class="service-item service-item-pvc">
+              <figure class="image-slot image-slot-pvc" data-image-slot>
+                <img src="./assets/images/services/pvc_windows_and_door_1200x860.png" alt="Окна и двери ПВХ в интерьере" width="1200" height="860" loading="lazy" decoding="async">
+                <figcaption class="image-placeholder">
+                  <span>Добавьте фотографию</span>
+                  <code>assets/images/services/pvc_windows_and_door_1200x860.png</code>
+                </figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Окна и двери ПВХ</h3>
+                <p>Для квартир, загородных домов, балконов и офисов.</p>
+                <a class="text-link" href="#estimate" data-service="Окна и двери ПВХ">Рассчитать стоимость</a>
+              </div>
+            </article>
+
+            <article class="service-item service-item-aluminium">
+              <figure class="image-slot image-slot-aluminium" data-image-slot>
+                <img src="./assets/images/services/aluminum_constructions_900x1120.png" alt="Алюминиевая входная или раздвижная конструкция" width="900" height="1120" loading="lazy" decoding="async">
+                <figcaption class="image-placeholder">
+                  <span>Добавьте фотографию</span>
+                  <code>assets/images/services/aluminum_constructions_900x1120.png</code>
+                </figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Алюминиевые конструкции</h3>
+                <p>Входные группы, раздвижные системы, перегородки и фасады.</p>
+                <a class="text-link" href="#estimate" data-service="Алюминиевые конструкции">Обсудить конструкцию</a>
+              </div>
+            </article>
+
+            <article class="service-item service-item-complex">
+              <div class="complex-gallery">
+                <figure class="image-slot image-slot-panorama" data-image-slot>
+                  <img src="./assets/images/services/panoramic_windows_realistic_1100x760.png" alt="Панорамное остекление" width="1100" height="760" loading="lazy" decoding="async">
+                  <figcaption class="image-placeholder">
+                    <span>Добавьте фотографию</span>
+                    <code>assets/images/services/panoramic_windows_realistic_1100x760.png</code>
+                  </figcaption>
+                </figure>
+                <figure class="image-slot image-slot-terrace" data-image-slot>
+                  <img src="./assets/images/services/terraces_verandas_820x940.png" alt="Остекление веранды или террасы" width="820" height="940" loading="lazy" decoding="async">
+                  <figcaption class="image-placeholder">
+                    <span>Добавьте фотографию</span>
+                    <code>assets/images/services/terraces_verandas_820x940.png</code>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="service-copy">
+                <h3>Остекление любой сложности</h3>
+                <p>Панорамные окна, нестандартные формы, веранды и террасы.</p>
+                <a class="text-link" href="#estimate" data-service="Сложное остекление">Передать параметры проекта</a>
+              </div>
+            </article>
+
+            <article class="service-item service-item-custom">
+              <figure class="image-slot image-slot-custom" data-image-slot>
+                <img src="./assets/images/services/Окна по индивидуальным размерам.png" alt="Нестандартная конструкция по индивидуальным размерам" width="1491" height="1055" loading="lazy" decoding="async">
+                <figcaption class="image-placeholder">
+                  <span>Добавьте фотографию</span>
+                  <code>assets/images/services/Окна по индивидуальным размерам.png</code>
+                </figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Изготовление по вашим размерам</h3>
+                <p>Рассчитаем конструкцию по размерам, эскизу или проекту.</p>
+                <a class="text-link" href="#estimate" data-service="Изготовление по размерам">Отправить размеры</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits-section section" aria-labelledby="benefits-title" data-reveal>
+        <div class="container benefits-layout">
+          <div class="benefits-intro">
+            <h2 id="benefits-title">Опыт, точность и понятные условия</h2>
+          </div>
+          <div class="experience-panel">
+            <span class="experience-number" aria-hidden="true">8</span>
+            <p><strong>лет опыта</strong><span>в изготовлении окон и остекления</span></p>
+          </div>
+          <ul class="benefit-list">
+            <li>
+              <span class="benefit-mark" aria-hidden="true"></span>
+              <div>
+                <h3>Опытные монтажники</h3>
+                <p>Профессиональный монтаж конструкций.</p>
+              </div>
+            </li>
+            <li>
+              <span class="benefit-mark" aria-hidden="true"></span>
+              <div>
+                <h3>Изготовление по размерам</h3>
+                <p>Учитываем параметры вашего проёма или проекта.</p>
+              </div>
+            </li>
+            <li>
+              <span class="benefit-mark" aria-hidden="true"></span>
+              <div>
+                <h3>Прозрачные условия</h3>
+                <p>Стоимость согласовывается до запуска заказа.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="process-section section" aria-labelledby="process-title" data-reveal>
+        <div class="container">
+          <div class="section-heading section-heading-wide">
+            <div>
+              <h2 id="process-title">Как мы работаем</h2>
+            </div>
+            <p>Три понятных этапа — от параметров конструкции до доставки и монтажа.</p>
+          </div>
+          <ol class="process-list">
+            <li>
+              <span class="process-number" aria-hidden="true">1</span>
+              <div>
+                <h3>Расчёт по замерам</h3>
+                <p>Передайте размеры или попросите замерщика приехать.</p>
+              </div>
+            </li>
+            <li>
+              <span class="process-number" aria-hidden="true">2</span>
+              <div>
+                <h3>Производство</h3>
+                <p>Изготовление конструкций из ПВХ или алюминия по согласованным параметрам.</p>
+              </div>
+            </li>
+            <li>
+              <span class="process-number" aria-hidden="true">3</span>
+              <div>
+                <h3>Доставка и монтаж</h3>
+                <p>Привозим готовые конструкции и выполняем установку.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="area-section section" id="area" aria-labelledby="area-title" data-reveal>
+        <div class="container area-layout">
+          <div class="area-intro">
+            <h2 id="area-title">Где доступен выезд замерщика</h2>
+            <p>Выберите населённый пункт в списке — карта покажет ориентировочный радиус выезда.</p>
+          </div>
+          <div class="area-panel">
+            <div class="area-map-layout">
+              <div class="area-map-column">
+                <h3 id="area-map-title">Карта зоны выезда</h3>
+                <p class="area-selection" data-area-selection aria-live="polite"></p>
+                <p class="area-map-message" data-area-map-message role="status"></p>
+                <div class="area-map" data-area-map role="region" aria-labelledby="area-map-title"></div>
+              </div>
+              <div class="area-list-column">
+                <div class="area-search">
+                  <label for="area-search">Город или населённый пункт</label>
+                  <input id="area-search" type="search" autocomplete="address-level2" placeholder="Введите название…" data-area-search>
+                </div>
+                <p class="area-search-hint" data-area-search-hint>Выберите населённый пункт, чтобы показать радиус.</p>
+                <p class="area-status" role="status" aria-live="polite" data-area-status></p>
+                <ul class="area-list" data-area-list>
+                  <li>Список зон выезда пока не заполнен.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="area-disclaimer">Радиусы и центры на карте ориентировочные. Уточните возможность выезда по вашему адресу при обращении.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section section" id="faq" aria-labelledby="faq-title" data-reveal>
+        <div class="container faq-layout">
+          <div class="faq-intro">
+            <h2 id="faq-title">Частые вопросы</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Что нужно прислать для расчёта?</summary>
+              <p>Размеры помогут подготовить расчёт. Можно также добавить фотографию проёма, эскиз или файл — вложение необязательно.</p>
+            </details>
+            <details>
+              <summary>Что делать, если размеров нет?</summary>
+              <p>Выберите «Нужен замер» в форме и укажите населённый пункт или район.</p>
+            </details>
+            <details>
+              <summary>Выезжаете ли вы в мой город?</summary>
+              <p>Проверьте список зон выезда. Если вашего города в нём нет, укажите его в заявке для уточнения.</p>
+            </details>
+            <details>
+              <summary>Можно ли заказать нестандартное остекление?</summary>
+              <p>Да. Опишите конструкцию и, если есть, приложите размеры, эскиз или фотографию проёма.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section section" id="calculator" aria-labelledby="calculator-title" data-reveal>
+        <div class="container">
+          <div class="section-heading section-heading-wide calculator-heading">
+            <div>
+              <h2 id="calculator-title">Калькулятор пластиковых окон</h2>
+            </div>
+            <p>Укажите размеры и комплектацию, чтобы увидеть предварительную стоимость окна.</p>
+          </div>
+
+          <div class="calculator-notice" data-calculator-notice role="status" aria-live="polite">
+            Загружаем настройки калькулятора…
+          </div>
+
+          <div class="calculator-app" data-calculator-app hidden>
+            <section class="calculator-profiles" aria-labelledby="calculator-profiles-title">
+              <h3 id="calculator-profiles-title">Профильная система</h3>
+              <div class="calculator-profile-list" data-calculator-profiles role="radiogroup" aria-label="Профильная система"></div>
+            </section>
+
+            <div class="calculator-workspace">
+              <section class="calculator-dimensions" aria-labelledby="calculator-dimensions-title">
+                <h3 id="calculator-dimensions-title">Тип и размеры окна</h3>
+                <div class="calculator-types" data-calculator-types role="radiogroup" aria-label="Тип окна"></div>
+                <div class="calculator-measurements">
+                  <div class="calculator-measurement">
+                    <label for="calculator-width-range">Ширина, мм</label>
+                    <input id="calculator-width-range" type="range" min="250" max="5000" step="10" value="1400" data-calculator-range="width">
+                    <div class="calculator-measurement-value">
+                      <input id="calculator-width" type="number" inputmode="numeric" min="250" max="5000" step="1" value="1400" aria-label="Точная ширина, мм" data-calculator-width data-calculator-input="width">
+                      <span>мм</span>
+                    </div>
+                  </div>
+                  <div class="calculator-measurement">
+                    <label for="calculator-height-range">Высота, мм</label>
+                    <input id="calculator-height-range" type="range" min="250" max="5000" step="10" value="1400" data-calculator-range="height">
+                    <div class="calculator-measurement-value">
+                      <input id="calculator-height" type="number" inputmode="numeric" min="250" max="5000" step="1" value="1400" aria-label="Точная высота, мм" data-calculator-height data-calculator-input="height">
+                      <span>мм</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="calculator-hint" data-calculator-dimension-hint></p>
+              </section>
+
+              <div class="calculator-choices">
+                <fieldset class="calculator-choice-group">
+                  <legend>Стеклопакет</legend>
+                  <div data-calculator-glazing></div>
+                </fieldset>
+                <fieldset class="calculator-choice-group">
+                  <legend>Тип дома</legend>
+                  <div data-calculator-houses></div>
+                </fieldset>
+                <fieldset class="calculator-choice-group">
+                  <legend>Дополнительные опции</legend>
+                  <div data-calculator-options></div>
+                </fieldset>
+                <fieldset class="calculator-choice-group">
+                  <legend>Дополнительные услуги</legend>
+                  <div data-calculator-services></div>
+                  <p class="calculator-hint">Услуги добавляются один раз к заказу.</p>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="calculator-summary">
+              <div class="calculator-summary-copy">
+                <p class="calculator-summary-label">Предварительная стоимость</p>
+                <output class="calculator-total" data-calculator-total aria-live="polite">—</output>
+                <p class="calculator-summary-note" data-calculator-breakdown></p>
+              </div>
+              <div class="calculator-summary-actions">
+                <label class="calculator-quantity">
+                  Количество окон
+                  <input type="number" min="1" max="20" step="1" value="1" data-calculator-quantity>
+                </label>
+                <button class="button button-primary" type="button" data-calculator-add>Добавить окно в расчёт</button>
+                <p class="calculator-cart-status" data-calculator-cart-status role="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="calculator-cart" data-calculator-cart hidden>
+              <div class="calculator-cart-heading">
+                <h3>Ваш расчёт</h3>
+                <button class="text-link" type="button" data-calculator-clear>Очистить расчёт</button>
+              </div>
+              <ul class="calculator -cart-list" data-calculator-cart-list></ul>
+              <div class="calculator-cart-total">
+                <span>Итого по расчёту</span>
+                <strong data-calculator-cart-total>—</strong>
+              </div>
+              <button class="button button-primary calculator-submit" type="button" data-calculator-submit>
+                Передать расчёт в заявку
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="estimate-section section" id="estimate" aria-labelledby="estimate-title" data-reveal>
+        <div class="container estimate-layout">
+          <div class="estimate-intro">
+            <h2 id="estimate-title">Рассчитаем стоимость вашего остекления</h2>
+            <p>Пришлите размеры или фотографию проёма — подготовим расчёт под ваши задачи.</p>
+            <p class="estimate-note">Нет размеров? Выберите «Нужен замер». Файл можно не прикладывать.</p>
+          </div>
+
+          <form class="lead-form" novalidate data-lead-form>
+            <fieldset>
+              <legend>Как передать параметры?</legend>
+              <div class="scenario-tabs" role="radiogroup" aria-label="Способ расчёта">
+                <label>
+                  <input type="radio" name="scenario" value="sizes" checked>
+                  <span>У меня есть размеры</span>
+                </label>
+                <label>
+                  <input type="radio" name="scenario" value="measure">
+                  <span>Нужен замер</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-fields">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" name="name" autocomplete="name" required>
+                <p class="field-error" id="name-error" data-error-for="name"></p>
+              </div>
+
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+                <p class="field-error" id="phone-error" data-error-for="phone"></p>
+              </div>
+
+              <div class="field field-location" data-location-field hidden>
+                <label for="location">Населённый пункт, район и адрес для уточнения</label>
+                <input id="location" name="location" autocomplete="street-address" placeholder="Город, улица, дом…">
+                <p class="field-error" id="location-error" data-error-for="location"></p>
+              </div>
+
+              <div class="field">
+                <label for="service">Тип конструкции</label>
+                <select id="service" name="service">
+                  <option value="">Выберите, если знаете</option>
+                  <option>Окна и двери ПВХ</option>
+                  <option>Алюминиевые конструкции</option>
+                  <option>Сложное остекление</option>
+                  <option>Изготовление по размерам</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="comment">Комментарий</label>
+              <textarea id="comment" name="comment" rows="3" placeholder="Расскажите о проёме или проекте…"></textarea>
+            </div>
+
+            <div class="field attachment-field">
+              <label for="attachment">Фото, эскиз или файл с размерами</label>
+              <input id="attachment" name="attachment" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx" multiple>
+              <p class="field-hint">Необязательно: до 3 файлов, каждый до 5&nbsp;МБ</p>
+            </div>
+
+            <div class="field consent-field">
+              <label for="consent">
+                <input id="consent" name="consent" type="checkbox" required>
+                <span>Согласен на обработку данных и передачу заявки с вложениями.</span>
+              </label>
+              <a href="/privacy-policy.html" data-privacy-link hidden>Политика обработки персональных данных</a>
+              <p class="field-hint" data-privacy-unavailable hidden>Отправка заявок временно недоступна. Свяжитесь с нами по телефону в разделе «Контакты».</p>
+              <p class="field-error" id="consent-error" data-error-for="consent"></p>
+            </div>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Не заполняйте это поле</label>
+              <input id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="button button-primary form-submit" type="submit" data-submit-button disabled>Отправить заявку</button>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+      <div class="container footer-layout">
+        <div class="footer-main">
+          <a class="footer-brand" href="#main">Окна и остекление</a>
+          <p>Окна, двери и конструкции из ПВХ и алюминия по вашим размерам.</p>
+          <a class="footer-calculator-link" href="#calculator">Перейти к калькулятору</a>
+        </div>
+        <div class="footer-details" data-contact-block>
+          <div data-footer-details>
+            <strong>Контакты</strong>
+            <p>Телефон и другие способы связи можно уточнить в заявке.</p>
+          </div>
+          <a class="footer-privacy" href="/privacy-policy.html" data-footer-privacy-link hidden>
+            Политика обработки персональных данных
+          </a>
+        </div>
+        <nav class="footer-nav" aria-label="Ссылки в подвале">
+          <a href="#services">Услуги</a>
+          <a href="#area">Зона выезда</a>
+          <a href="#faq">Частые вопросы</a>
+          <a href="#estimate">Оставить заявку</a>
+        </nav>
+        <div class="footer-action">
+          <a class="button button-light" href="#estimate" data-measure-link>Заказать замер</a>
+          <span>Работаем по согласованным параметрам проекта.</span>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span data-current-year></span> Окна и остекление</span>
+        <a href="#main">Наверх ↑</a>
+      </div>
+    </footer>
+
+    <script src="./assets/vendor/leaflet/leaflet.js"></script>
+    <script src="./script.js?v=9"></script>
+  </body>
+</html>

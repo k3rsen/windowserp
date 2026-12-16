@@ -1,0 +1,3 @@
+ALTER TABLE service_areas ADD COLUMN type TEXT NOT NULL DEFAULT 'city';
+ALTER TABLE service_areas ADD COLUMN region TEXT NOT NULL DEFAULT '';
+ALTER TABLE service_areas ADD COLUMN explanation TEXT NOT NULL DEFAULT '';

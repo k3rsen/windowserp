@@ -1,0 +1,14 @@
+{
+  "companyName": "",
+  "phone": "8 (985) 729-67-21",
+  "phoneLink": "tel:+79857296721",
+  "email": "",
+  "telegram": "",
+  "whatsapp": "",
+  "workingHours": "",
+  "address": "",
+  "formEndpoint": "/api/leads",
+  "privacyUrl": "/privacy-policy.html",
+  "serviceAreas": [],
+  "works": []
+}

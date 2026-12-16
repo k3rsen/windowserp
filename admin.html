@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <title>Администрирование</title>
+    <link rel="stylesheet" href="./admin.css?v=5">
+  </head>
+  <body>
+    <main class="login-view" id="login-view">
+      <form class="login-card" id="login-form">
+        <h1>Вход в админку</h1>
+        <label for="login">Логин</label>
+        <input id="login" name="login" autocomplete="username" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Войти</button>
+        <p class="status" id="login-status" role="status"></p>
+      </form>
+    </main>
+
+    <div class="admin-shell" id="admin-shell" hidden>
+      <aside>
+        <strong>Управление сайтом</strong>
+        <nav aria-label="Разделы админки">
+          <button type="button" data-view="overview">Обзор</button>
+          <button type="button" data-view="leads">Заявки</button>
+          <button type="button" data-view="clients">Клиенты</button>
+          <button type="button" data-view="services">Услуги</button>
+          <button type="button" data-view="types">Типы конструкций</button>
+          <button type="button" data-view="calculator">Калькулятор</button>
+          <button type="button" data-view="areas">Зоны выезда</button>
+          <button type="button" data-view="settings">Настройки</button>
+          <button type="button" data-view="media">Медиатека</button>
+        </nav>
+        <button type="button" id="logout">Выйти</button>
+      </aside>
+
+      <section class="admin-main">
+        <header class="admin-header">
+          <h1 id="view-title">Обзор</h1>
+          <span id="current-user"></span>
+        </header>
+        <div id="view-content"></div>
+      </section>
+    </div>
+    <script src="./admin.js?v=10"></script>
+  </body>
+</html>
