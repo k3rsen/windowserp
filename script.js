@@ -24,6 +24,27 @@ let config = {};
 let configLoadFailed = false;
 let calculatorCart = [];
 
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+
+  return new Promise((resolve, reject) => {
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "./assets/vendor/leaflet/leaflet.css";
+    stylesheet.onload = () => {
+      const script = document.createElement("script");
+      script.src = "./assets/vendor/leaflet/leaflet.js";
+      script.onload = () => window.L
+        ? resolve()
+        : reject(new Error("Leaflet did not initialize"));
+      script.onerror = () => reject(new Error("Leaflet script failed to load"));
+      document.head.append(script);
+    };
+    stylesheet.onerror = () => reject(new Error("Leaflet stylesheet failed to load"));
+    document.head.append(stylesheet);
+  });
+}
+
 menuButton?.addEventListener("click", () => {
   const expanded = menuButton.getAttribute("aria-expanded") === "true";
   menuButton.setAttribute("aria-expanded", String(!expanded));
@@ -373,61 +394,80 @@ function renderAreas() {
   }
 
   if (areaMapElement) {
-    if (!window.L) {
-      if (areaMapMessage) areaMapMessage.textContent = "Карта не загрузилась. Выберите населённый пункт в списке.";
-      areaMapElement.hidden = true;
-    } else if (mappableAreas.length === 0) {
+    if (mappableAreas.length === 0) {
       if (areaMapMessage) {
         areaMapMessage.textContent = "Для показа зон задайте координаты и радиус в административной панели.";
       }
       areaMapElement.hidden = true;
     } else {
       areaMapElement.hidden = false;
-      try {
-        map = window.L.map(areaMapElement, { scrollWheelZoom: false });
-        const tiles = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        }).addTo(map);
-        let tileErrorShown = false;
-        tiles.on("tileerror", () => {
-          if (tileErrorShown) return;
-          tileErrorShown = true;
-          if (areaMapMessage) {
-            areaMapMessage.textContent = "Не удалось загрузить подложку карты. Список городов и радиусы остаются доступны.";
-          }
-        });
-        tiles.on("tileload", () => {
-          if (!tileErrorShown && areaMapMessage) areaMapMessage.textContent = "";
-        });
+      const initializeMap = () => {
+        if (areaMapMessage) areaMapMessage.textContent = "Загружаем карту…";
+        loadLeaflet().then(() => {
+          try {
+            map = window.L.map(areaMapElement, { scrollWheelZoom: false });
+            const tiles = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              maxZoom: 19,
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            }).addTo(map);
+            let tileErrorShown = false;
+            tiles.on("tileerror", () => {
+              if (tileErrorShown) return;
+              tileErrorShown = true;
+              if (areaMapMessage) {
+                areaMapMessage.textContent = "Не удалось загрузить подложку карты. Список городов и радиусы остаются доступны.";
+              }
+            });
+            tiles.on("tileload", () => {
+              if (!tileErrorShown && areaMapMessage) areaMapMessage.textContent = "";
+            });
 
-        const points = [];
-        mappableAreas.forEach((area) => {
-          const marker = window.L.circleMarker([area.latitude, area.longitude], {
-            color: "#00666d",
-            fillColor: "#fffdf8",
-            fillOpacity: 1,
-            radius: 6,
-            weight: 2,
-          }).addTo(map);
-          const tooltip = document.createElement("span");
-          tooltip.textContent = area.name;
-          marker.bindTooltip(tooltip);
-          marker.on("click", () => selectArea(area));
-          markers.set(areaKey(area), marker);
-          points.push(marker);
+            const points = [];
+            mappableAreas.forEach((area) => {
+              const marker = window.L.circleMarker([area.latitude, area.longitude], {
+                color: "#00666d",
+                fillColor: "#fffdf8",
+                fillOpacity: 1,
+                radius: 6,
+                weight: 2,
+              }).addTo(map);
+              const tooltip = document.createElement("span");
+              tooltip.textContent = area.name;
+              marker.bindTooltip(tooltip);
+              marker.on("click", () => selectArea(area));
+              markers.set(areaKey(area), marker);
+              points.push(marker);
+            });
+            if (points.length > 1) {
+              map.fitBounds(window.L.featureGroup(points).getBounds().pad(0.1), { maxZoom: 8 });
+            } else {
+              const [latitude, longitude] = points[0].getLatLng().toArray();
+              map.setView([latitude, longitude], 8);
+            }
+            if (selectedArea) selectArea(selectedArea, false);
+            requestAnimationFrame(() => map?.invalidateSize());
+          } catch (error) {
+            console.error("Не удалось создать карту зон выезда", error);
+            if (areaMapMessage) areaMapMessage.textContent = "Карта не загрузилась. Выберите населённый пункт в списке.";
+            areaMapElement.hidden = true;
+          }
+        }).catch((error) => {
+          console.error("Не удалось загрузить карту зон выезда", error);
+          if (areaMapMessage) areaMapMessage.textContent = "Карта не загрузилась. Выберите населённый пункт в списке.";
+          areaMapElement.hidden = true;
         });
-        if (points.length > 1) {
-          map.fitBounds(window.L.featureGroup(points).getBounds().pad(0.1), { maxZoom: 8 });
-        } else {
-          const [latitude, longitude] = points[0].getLatLng().toArray();
-          map.setView([latitude, longitude], 8);
-        }
-        requestAnimationFrame(() => map?.invalidateSize());
-      } catch (error) {
-        console.error("Не удалось создать карту зон выезда", error);
-        if (areaMapMessage) areaMapMessage.textContent = "Карта не загрузилась. Выберите населённый пункт в списке.";
-        areaMapElement.hidden = true;
+      };
+
+      if ("IntersectionObserver" in window) {
+        const mapObserver = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            mapObserver.disconnect();
+            initializeMap();
+          }
+        }, { rootMargin: "300px" });
+        mapObserver.observe(areaMapElement);
+      } else {
+        initializeMap();
       }
     }
   }
