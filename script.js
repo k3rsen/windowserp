@@ -23,26 +23,37 @@ const calculatorNotice = document.querySelector("[data-calculator-notice]");
 let config = {};
 let configLoadFailed = false;
 let calculatorCart = [];
+let leafletLoadPromise;
 
 function loadLeaflet() {
   if (window.L) return Promise.resolve();
+  if (leafletLoadPromise) return leafletLoadPromise;
 
-  return new Promise((resolve, reject) => {
+  const stylesheetLoaded = new Promise((resolve, reject) => {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
     stylesheet.href = "./assets/vendor/leaflet/leaflet.css";
-    stylesheet.onload = () => {
-      const script = document.createElement("script");
-      script.src = "./assets/vendor/leaflet/leaflet.js";
-      script.onload = () => window.L
-        ? resolve()
-        : reject(new Error("Leaflet did not initialize"));
-      script.onerror = () => reject(new Error("Leaflet script failed to load"));
-      document.head.append(script);
-    };
+    stylesheet.onload = resolve;
     stylesheet.onerror = () => reject(new Error("Leaflet stylesheet failed to load"));
     document.head.append(stylesheet);
   });
+  const scriptLoaded = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "./assets/vendor/leaflet/leaflet.js";
+    script.onload = () => window.L
+      ? resolve()
+      : reject(new Error("Leaflet did not initialize"));
+    script.onerror = () => reject(new Error("Leaflet script failed to load"));
+    document.head.append(script);
+  });
+
+  leafletLoadPromise = Promise.all([stylesheetLoaded, scriptLoaded])
+    .then(() => undefined)
+    .catch((error) => {
+      leafletLoadPromise = undefined;
+      throw error;
+    });
+  return leafletLoadPromise;
 }
 
 menuButton?.addEventListener("click", () => {
@@ -464,7 +475,7 @@ function renderAreas() {
             mapObserver.disconnect();
             initializeMap();
           }
-        }, { rootMargin: "300px" });
+        }, { rootMargin: "1000px" });
         mapObserver.observe(areaMapElement);
       } else {
         initializeMap();
