@@ -23,38 +23,6 @@ const calculatorNotice = document.querySelector("[data-calculator-notice]");
 let config = {};
 let configLoadFailed = false;
 let calculatorCart = [];
-let leafletLoadPromise;
-
-function loadLeaflet() {
-  if (window.L) return Promise.resolve();
-  if (leafletLoadPromise) return leafletLoadPromise;
-
-  const stylesheetLoaded = new Promise((resolve, reject) => {
-    const stylesheet = document.createElement("link");
-    stylesheet.rel = "stylesheet";
-    stylesheet.href = "./assets/vendor/leaflet/leaflet.css";
-    stylesheet.onload = resolve;
-    stylesheet.onerror = () => reject(new Error("Leaflet stylesheet failed to load"));
-    document.head.append(stylesheet);
-  });
-  const scriptLoaded = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "./assets/vendor/leaflet/leaflet.js";
-    script.onload = () => window.L
-      ? resolve()
-      : reject(new Error("Leaflet did not initialize"));
-    script.onerror = () => reject(new Error("Leaflet script failed to load"));
-    document.head.append(script);
-  });
-
-  leafletLoadPromise = Promise.all([stylesheetLoaded, scriptLoaded])
-    .then(() => undefined)
-    .catch((error) => {
-      leafletLoadPromise = undefined;
-      throw error;
-    });
-  return leafletLoadPromise;
-}
 
 menuButton?.addEventListener("click", () => {
   const expanded = menuButton.getAttribute("aria-expanded") === "true";
@@ -359,12 +327,13 @@ function renderAreas() {
   const areaKey = (area) => String(area.id ?? area.name);
   const formatRadius = (radius) =>
     Number(radius).toLocaleString("ru-RU", { maximumFractionDigits: 1 });
-  let map = null;
-  let selectedCircle = null;
   let selectedArea = null;
-  const markers = new Map();
+  const mapMarkers = new Map();
+  let mapSvg = null;
+  let radiusCircle = null;
+  let mapDescription = null;
 
-  function selectArea(area, shouldZoom = true) {
+  function selectArea(area) {
     selectedArea = area;
     const key = areaKey(area);
     const hasMapData = mappableAreas.some((candidate) => areaKey(candidate) === key);
@@ -378,29 +347,27 @@ function renderAreas() {
       button.setAttribute("aria-pressed", String(button.dataset.areaKey === key));
     });
 
-    markers.forEach((marker, markerKey) => {
-      marker.setStyle(markerKey === key
-        ? { color: "#00666d", fillColor: "#f2c34b", radius: 8, weight: 3 }
-        : { color: "#00666d", fillColor: "#fffdf8", radius: 6, weight: 2 });
-      marker.bringToFront();
+    mapMarkers.forEach((marker, markerKey) => {
+      const isSelected = markerKey === key;
+      marker.classList.toggle("is-selected", isSelected);
+      marker.setAttribute("aria-pressed", String(isSelected));
     });
 
-    if (!map) return;
-    if (selectedCircle) {
-      map.removeLayer(selectedCircle);
-      selectedCircle = null;
+    if (!mapSvg || !radiusCircle) return;
+    if (!hasMapData) {
+      radiusCircle.setAttribute("visibility", "hidden");
+      if (mapDescription) mapDescription.textContent = `${area.name}: координаты зоны не заданы.`;
+      return;
     }
-    if (!hasMapData) return;
 
-    selectedCircle = window.L.circle([area.latitude, area.longitude], {
-      radius: area.radiusKm * 1000,
-      color: "#00666d",
-      fillColor: "#087e83",
-      fillOpacity: 0.18,
-      weight: 2,
-    }).addTo(map);
-    if (shouldZoom) {
-      map.fitBounds(selectedCircle.getBounds(), { padding: [24, 24], maxZoom: 10 });
+    const point = mapSvg.projectedAreas.get(key);
+    if (!point) return;
+    radiusCircle.setAttribute("cx", String(point.x));
+    radiusCircle.setAttribute("cy", String(point.y));
+    radiusCircle.setAttribute("r", String(area.radiusKm * mapSvg.scale));
+    radiusCircle.setAttribute("visibility", "visible");
+    if (mapDescription) {
+      mapDescription.textContent = `${area.name}, радиус выезда ${formatRadius(area.radiusKm)} км.`;
     }
   }
 
@@ -412,73 +379,117 @@ function renderAreas() {
       areaMapElement.hidden = true;
     } else {
       areaMapElement.hidden = false;
-      const initializeMap = () => {
-        if (areaMapMessage) areaMapMessage.textContent = "Загружаем карту…";
-        loadLeaflet().then(() => {
-          try {
-            map = window.L.map(areaMapElement, { scrollWheelZoom: false });
-            const tiles = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-              maxZoom: 19,
-              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            }).addTo(map);
-            let tileErrorShown = false;
-            tiles.on("tileerror", () => {
-              if (tileErrorShown) return;
-              tileErrorShown = true;
-              if (areaMapMessage) {
-                areaMapMessage.textContent = "Не удалось загрузить подложку карты. Список городов и радиусы остаются доступны.";
-              }
-            });
-            tiles.on("tileload", () => {
-              if (!tileErrorShown && areaMapMessage) areaMapMessage.textContent = "";
-            });
-
-            const points = [];
-            mappableAreas.forEach((area) => {
-              const marker = window.L.circleMarker([area.latitude, area.longitude], {
-                color: "#00666d",
-                fillColor: "#fffdf8",
-                fillOpacity: 1,
-                radius: 6,
-                weight: 2,
-              }).addTo(map);
-              const tooltip = document.createElement("span");
-              tooltip.textContent = area.name;
-              marker.bindTooltip(tooltip);
-              marker.on("click", () => selectArea(area));
-              markers.set(areaKey(area), marker);
-              points.push(marker);
-            });
-            if (points.length > 1) {
-              map.fitBounds(window.L.featureGroup(points).getBounds().pad(0.1), { maxZoom: 8 });
-            } else {
-              const [latitude, longitude] = points[0].getLatLng().toArray();
-              map.setView([latitude, longitude], 8);
-            }
-            if (selectedArea) selectArea(selectedArea, false);
-            requestAnimationFrame(() => map?.invalidateSize());
-          } catch (error) {
-            console.error("Не удалось создать карту зон выезда", error);
-            if (areaMapMessage) areaMapMessage.textContent = "Карта не загрузилась. Выберите населённый пункт в списке.";
-            areaMapElement.hidden = true;
-          }
-        }).catch((error) => {
-          console.error("Не удалось загрузить карту зон выезда", error);
-          if (areaMapMessage) areaMapMessage.textContent = "Карта не загрузилась. Выберите населённый пункт в списке.";
-          areaMapElement.hidden = true;
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const createSvgElement = (tagName, attributes = {}, text = "") => {
+        const element = document.createElementNS(svgNamespace, tagName);
+        Object.entries(attributes).forEach(([name, value]) => {
+          element.setAttribute(name, String(value));
         });
+        if (text) element.textContent = text;
+        return element;
       };
+      const width = 960;
+      const height = 520;
+      const centerLatitude = mappableAreas.reduce((sum, area) => sum + area.latitude, 0) /
+        mappableAreas.length;
+      const centerLongitude = mappableAreas.reduce((sum, area) => sum + area.longitude, 0) /
+        mappableAreas.length;
+      const longitudeScale = 111.32 * Math.cos(centerLatitude * Math.PI / 180);
+      const projectedAreas = new Map(mappableAreas.map((area) => {
+        const x = (area.longitude - centerLongitude) * longitudeScale;
+        const y = (centerLatitude - area.latitude) * 111.32;
+        return [areaKey(area), { area, x, y }];
+      }));
+      const areaBounds = [...projectedAreas.values()];
+      const paddingKm = Math.max(15, Math.max(
+        ...areaBounds.map(({ area }) => area.radiusKm)
+      ) * 0.8);
+      const minX = Math.min(...areaBounds.map(({ x, area }) => x - area.radiusKm)) - paddingKm;
+      const maxX = Math.max(...areaBounds.map(({ x, area }) => x + area.radiusKm)) + paddingKm;
+      const minY = Math.min(...areaBounds.map(({ y, area }) => y - area.radiusKm)) - paddingKm;
+      const maxY = Math.max(...areaBounds.map(({ y, area }) => y + area.radiusKm)) + paddingKm;
+      const scale = Math.min((width - 72) / (maxX - minX), (height - 72) / (maxY - minY));
+      const offsetX = (width - (maxX - minX) * scale) / 2;
+      const offsetY = (height - (maxY - minY) * scale) / 2;
+      const points = new Map([...projectedAreas].map(([key, point]) => [
+        key,
+        {
+          ...point,
+          x: offsetX + (point.x - minX) * scale,
+          y: offsetY + (point.y - minY) * scale,
+        },
+      ]));
+      const svg = createSvgElement("svg", {
+        viewBox: `0 0 ${width} ${height}`,
+        preserveAspectRatio: "xMidYMid meet",
+        role: "group",
+        "aria-labelledby": "area-map-svg-title area-map-svg-description",
+      });
+      const title = createSvgElement("title", { id: "area-map-svg-title" }, "Зоны выезда");
+      mapDescription = createSvgElement("desc", { id: "area-map-svg-description" });
+      svg.append(
+        title,
+        mapDescription,
+        createSvgElement("rect", { class: "area-map-background", x: 0, y: 0, width, height })
+      );
 
-      if ("IntersectionObserver" in window) {
-        const mapObserver = new IntersectionObserver((entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            mapObserver.disconnect();
-            initializeMap();
+      const grid = createSvgElement("g", { class: "area-map-grid", "aria-hidden": "true" });
+      for (let x = 40; x < width; x += 64) {
+        grid.append(createSvgElement("path", { d: `M ${x} 0 V ${height}` }));
+      }
+      for (let y = 40; y < height; y += 64) {
+        grid.append(createSvgElement("path", { d: `M 0 ${y} H ${width}` }));
+      }
+      svg.append(grid);
+      svg.append(
+        createSvgElement("text", { class: "area-map-caption", x: 28, y: 36 }, "СХЕМА ЗОН ВЫЕЗДА"),
+        createSvgElement("text", { class: "area-map-north", x: width - 34, y: 36, "text-anchor": "middle" }, "С"),
+        createSvgElement("path", {
+          class: "area-map-north-arrow",
+          d: `M ${width - 34} 48 l -5 10 h 10 z`,
+          "aria-hidden": "true",
+        })
+      );
+
+      radiusCircle = createSvgElement("circle", {
+        class: "area-map-radius",
+        cx: 0,
+        cy: 0,
+        r: 0,
+        visibility: "hidden",
+        "aria-hidden": "true",
+      });
+      svg.append(radiusCircle);
+
+      mappableAreas.forEach((area) => {
+        const key = areaKey(area);
+        const point = points.get(key);
+        const marker = createSvgElement("g", {
+          class: "area-map-marker",
+          role: "button",
+          tabindex: 0,
+          "aria-label": `${area.name}, радиус выезда ${formatRadius(area.radiusKm)} км`,
+          "aria-pressed": "false",
+        });
+        marker.append(
+          createSvgElement("title", {}, `${area.name} — радиус ${formatRadius(area.radiusKm)} км`),
+          createSvgElement("circle", { class: "area-map-marker-hit", cx: point.x, cy: point.y, r: 22 }),
+          createSvgElement("circle", { class: "area-map-marker-dot", cx: point.x, cy: point.y, r: 7 })
+        );
+        marker.addEventListener("click", () => selectArea(area));
+        marker.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectArea(area);
           }
-        }, { rootMargin: "1000px" });
-        mapObserver.observe(areaMapElement);
-      } else {
-        initializeMap();
+        });
+        mapMarkers.set(key, marker);
+        svg.append(marker);
+      });
+      areaMapElement.replaceChildren(svg);
+      mapSvg = { projectedAreas: points, scale };
+      if (areaMapMessage) {
+        areaMapMessage.textContent = "Выберите город в списке или нажмите на точку. Перетаскивание и масштабирование отключены.";
       }
     }
   }
@@ -543,7 +554,7 @@ function renderAreas() {
   const initialArea = mappableAreas.find((area) =>
     area.name.toLocaleLowerCase("ru") === "тула"
   ) || mappableAreas[0] || normalizedAreas[0];
-  if (initialArea) selectArea(initialArea, false);
+  if (initialArea) selectArea(initialArea);
   if (normalizedAreas.length === 0 && areaMapMessage) {
     areaMapMessage.textContent = "Список зон выезда пока не заполнен.";
   }

@@ -609,7 +609,7 @@ function securityHeaders(res) {
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self'; script-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+    "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
   );
 }
 
@@ -999,13 +999,6 @@ async function serveStatic(req, res) {
     "/assets/fonts/scada-cyrillic-700.woff2",
     "/assets/fonts/scada-latin-400.woff2",
     "/assets/fonts/scada-latin-700.woff2",
-    "/assets/vendor/leaflet/leaflet.css",
-    "/assets/vendor/leaflet/leaflet.js",
-    "/assets/vendor/leaflet/images/layers-2x.png",
-    "/assets/vendor/leaflet/images/layers.png",
-    "/assets/vendor/leaflet/images/marker-icon-2x.png",
-    "/assets/vendor/leaflet/images/marker-icon.png",
-    "/assets/vendor/leaflet/images/marker-shadow.png",
   ]);
   if (!allowed.has(pathname)) {
     try {
